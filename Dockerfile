@@ -1,27 +1,11 @@
 # syntax=docker/dockerfile:1
-
-ARG NODE_VERSION=22.22.2
-
-FROM node:${NODE_VERSION}-alpine
-
-ENV NODE_ENV=development
-
+FROM node:22.22.2-alpine
 WORKDIR /usr/src/app
-
-# Copy dependency manifests
 COPY package.json ./
-
-# Install dependencies
-RUN --mount=type=cache,target=/root/.npm \
-  npm install && \
-  chown -R node:node /usr/src/app
-
-# Non-root user
+RUN --mount=type=cache,target=/root/.npm npm install
+COPY . .
+RUN npm run build
+ENV NODE_ENV=production
 USER node
-
-# Copy source
-COPY --chown=node:node . .
-
-EXPOSE 5173
-
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+EXPOSE 3000
+CMD ["npm", "start"]
