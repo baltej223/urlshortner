@@ -10,11 +10,7 @@ export default function Page() {
     async function fetchData() {
       try {
         const redirectUrl =
-          window.location.protocol +
-          "//" +
-          window.location.hostname +
-          ":" +
-          window.location.port +
+          window.location.origin +
           "/api/getUrl" +
           window.location.pathname;
 

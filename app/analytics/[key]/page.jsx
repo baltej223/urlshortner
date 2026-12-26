@@ -4,10 +4,11 @@ import { connectDB, model } from '@/database';
 export default async function Page({ params }) {
   await connectDB();
 
-  const doc = await model.findOne({ key: params.key });
+  const { key } = await params;
+  const doc = await model.findOne({ key });
 
   if (!doc || !doc.analytics) {
-    return <div>No data found for key: {params.key}</div>;
+    return <div>No data found for key: {key}</div>;
   }
 
   const visits = doc.analytics;
@@ -15,7 +16,7 @@ export default async function Page({ params }) {
   return (
     <div style={{ padding: '40px', fontFamily: 'Arial, sans-serif', background: '#f9f9f9' }}>
       <h1 style={{ fontSize: '28px', marginBottom: '10px' }}>
-        Analytics → <strong>{params.key}</strong>
+        Analytics → <strong>{key}</strong>
       </h1>
       <p style={{ marginBottom: '20px' }}>
         <strong>Redirects to:</strong>{' '}
